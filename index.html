@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EcoBuddy - Tiny Bloom</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef5e9;
+      color: #344a32;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 390px;
+      margin: auto;
+      padding: 8px 10px 18px;
+    }
+
+    /* ================= HEADER ================= */
+
+    .hero {
+      background: #dcebd4;
+      border-radius: 0 0 15px 15px;
+      text-align: center;
+      padding: 10px 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      color: #39733b;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 3px;
+    }
+
+    .flower-icon {
+      font-size: 27px;
+      line-height: 1;
+      margin-bottom: 2px;
+    }
+
+    .hero h1 {
+      color: #286331;
+      font-size: 27px;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: #52634d;
+      font-size: 9px;
+      margin-top: 4px;
+    }
+
+    /* ================= CARDS ================= */
+
+    .card {
+      background: #fffdf9;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+
+      box-shadow: 0 2px 8px rgba(53, 82, 48, 0.10);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+
+      color: #34743b;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .section-icon {
+      font-size: 16px;
+    }
+
+    /* ================= HOW TO PLANT ================= */
+
+    .step {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .step:last-child {
+      margin-bottom: 0;
+    }
+
+    .number {
+      flex: 0 0 19px;
+      height: 19px;
+      width: 19px;
+
+      border-radius: 50%;
+      background: #66a34f;
+      color: white;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .step-content {
+      flex: 1;
+    }
+
+    .step-content strong {
+      display: block;
+      color: #364a34;
+      font-size: 10px;
+      margin-bottom: 1px;
+    }
+
+    .step-content p {
+      color: #536050;
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    /* ================= PLANT CARE ================= */
+
+    ul {
+      padding-left: 16px;
+    }
+
+    li {
+      color: #536050;
+      font-size: 9px;
+      line-height: 1.45;
+      margin-bottom: 3px;
+    }
+
+    .tip {
+      margin-top: 8px;
+      padding: 7px 8px;
+
+      background: #edf5e8;
+      border-left: 2px solid #72a951;
+
+      border-radius: 6px;
+
+      color: #53634e;
+      font-size: 8.5px;
+      line-height: 1.35;
+    }
+
+    .tip strong {
+      color: #47733c;
+    }
+
+    /* ================= BENEFITS ================= */
+
+    .benefit-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .benefit-list li {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .benefit-list li span {
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    /* ================= GROW GREEN ================= */
+
+    .grow-text {
+      color: #536050;
+      font-size: 9px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .eco-message {
+      background: #edf5e8;
+      border-left: 2px solid #72a951;
+      border-radius: 6px;
+
+      padding: 7px 8px;
+
+      color: #4e6049;
+      font-size: 8.5px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      text-align: center;
+      color: #71806d;
+      font-size: 7.5px;
+      line-height: 1.4;
+      padding-top: 2px;
+    }
+
+    /* ================= DESKTOP ================= */
+
+    @media (min-width: 600px) {
+
+      .container {
+        max-width: 700px;
+        padding-top: 25px;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .step-content strong {
+        font-size: 13px;
+      }
+
+      .step-content p,
+      li,
+      .grow-text {
+        font-size: 12px;
+      }
+
+      .tip,
+      .eco-message {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="hero">
+
+      <div class="brand">
+        ECOBUDDY
+      </div>
+
+      <div class="flower-icon">
+        🌼
+      </div>
+
+      <h1>TINY BLOOM</h1>
+
+      <p class="subtitle">
+        Calendula Mixed Flower · Plant it. Grow it. Love it.
+      </p>
+
+    </header>
+
+
+    <!-- ================= HOW TO PLANT ================= -->
+
+    <section class="card">
+
+      <h2 class="section-title">
+        <span class="section-icon">🌱</span>
+        How to Plant
+      </h2>
+
+
+      <div class="step">
+
+        <div class="number">1</div>
+
+        <div class="step-content">
+          <strong>Prepare the pot</strong>
+
+          <p>
+            Fill your mini pot with a loose, well-draining
+            growing medium. Make sure the pot has drainage holes.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="number">2</div>
+
+        <div class="step-content">
+          <strong>Add the seeds</strong>
+
+          <p>
+            Place Calendula seeds on the surface of the growing
+            medium, leaving a little space between them.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="number">3</div>
+
+        <div class="step-content">
+          <strong>Cover gently</strong>
+
+          <p>
+            Cover the seeds with a thin layer of growing medium.
+            Avoid planting them too deep.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="number">4</div>
+
+        <div class="step-content">
+          <strong>Water carefully</strong>
+
+          <p>
+            Spray gently to keep the soil evenly moist.
+            Avoid waterlogging the pot.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="step">
+
+        <div class="number">5</div>
+
+        <div class="step-content">
+          <strong>Give it light</strong>
+
+          <p>
+            Place the pot in a bright location. Calendula grows
+            well with plenty of sunlight and good airflow.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= PLANT CARE ================= -->
+
+    <section class="card">
+
+      <h2 class="section-title">
+        <span class="section-icon">💚</span>
+        Plant Care
+      </h2>
+
+      <ul>
+
+        <li>
+          Give Calendula around 4–6 hours of sunlight each day.
+        </li>
+
+        <li>
+          Water when the top layer of soil starts to feel dry.
+        </li>
+
+        <li>
+          Do not overwater; Calendula prefers well-draining soil.
+        </li>
+
+        <li>
+          Keep the plant in a place with good air circulation.
+        </li>
+
+        <li>
+          Add a small amount of compost every few weeks
+          during active growth.
+        </li>
+
+        <li>
+          Remove faded flowers regularly to encourage more blooms.
+        </li>
+
+        <li>
+          Protect the plant from extreme heat and prolonged
+          waterlogging.
+        </li>
+
+      </ul>
+
+
+      <div class="tip">
+
+        🌱 <strong>Tiny tip:</strong>
+        Calendula enjoys sunlight and cooler growing conditions.
+        Keep the soil moist, but never soggy.
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= BENEFITS ================= -->
+
+    <section class="card">
+
+      <h2 class="section-title">
+        <span class="section-icon">🌼</span>
+        Benefits of Calendula
+      </h2>
+
+
+      <ul class="benefit-list">
+
+        <li>
+          <span>🐝</span>
+          <div>
+            Its bright flowers can attract bees and other
+            beneficial pollinators.
+          </div>
+        </li>
+
+        <li>
+          <span>🌼</span>
+          <div>
+            Adds cheerful yellow and orange colours to
+            balconies, pots and gardens.
+          </div>
+        </li>
+
+        <li>
+          <span>🌿</span>
+          <div>
+            Makes a beautiful addition to home gardens
+            and container displays.
+          </div>
+        </li>
+
+        <li>
+          <span>🌸</span>
+          <div>
+            Flowers can be enjoyed as fresh decorative blooms
+            and in simple floral arrangements.
+          </div>
+        </li>
+
+        <li>
+          <span>🌱</span>
+          <div>
+            Calendula is generally beginner-friendly when
+            provided with suitable light and well-draining soil.
+          </div>
+        </li>
+
+      </ul>
+
+    </section>
+
+
+    <!-- ================= GROW GREEN ================= -->
+
+    <section class="card">
+
+      <h2 class="section-title">
+
+        <span class="section-icon">🌍</span>
+        Grow Green
+
+      </h2>
+
+
+      <p class="grow-text">
+
+        Tiny Bloom is more than a plant kit—it is a simple way
+        to start your own little gardening journey with a
+        beautiful Calendula flower.
+
+      </p>
+
+
+      <div class="eco-message">
+
+        <strong>EcoBuddy</strong> — Nature ka Saathi.
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+      © EcoBuddy · Tiny Bloom<br>
+      Plant it. Grow it. Love it.
+
+    </footer>
+
+  </main>
+
+</body>
+</html>
